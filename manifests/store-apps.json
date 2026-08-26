@@ -1,0 +1,51 @@
+[
+  {
+    "storeId": "9N0866FS04W8",
+    "name": "Dolby Access",
+    "category": "install-anywhere",
+    "url": "https://apps.microsoft.com/detail/9N0866FS04W8",
+    "notes": "Companion app for Dolby Atmos-capable audio hardware."
+  },
+  {
+    "storeId": "9MZ1SNWT0N5D",
+    "name": "PowerShell 7+",
+    "category": "install-anywhere",
+    "url": "https://apps.microsoft.com/detail/9MZ1SNWT0N5D",
+    "notes": null
+  },
+  {
+    "storeId": "9N0DX20HK701",
+    "name": "Windows Terminal",
+    "category": "install-anywhere",
+    "url": "https://apps.microsoft.com/detail/9N0DX20HK701",
+    "notes": null
+  },
+  {
+    "storeId": "9NBDXK71NK08",
+    "name": "WhatsApp Beta",
+    "category": "install-anywhere",
+    "url": "https://apps.microsoft.com/detail/9NBDXK71NK08",
+    "notes": null
+  },
+  {
+    "storeId": "9MSMLRH6LZF3",
+    "name": "Windows Notepad",
+    "category": "install-anywhere",
+    "url": "https://apps.microsoft.com/detail/9MSMLRH6LZF3",
+    "notes": null
+  },
+  {
+    "storeId": "XP8BT8DW290MPQ",
+    "name": "Microsoft Teams",
+    "category": "install-anywhere",
+    "url": "https://apps.microsoft.com/detail/XP8BT8DW290MPQ",
+    "notes": null
+  },
+  {
+    "storeId": "XP89DCGQ3K6VLD",
+    "name": "PowerToys",
+    "category": "install-anywhere",
+    "url": "https://apps.microsoft.com/detail/XP89DCGQ3K6VLD",
+    "notes": null
+  }
+]

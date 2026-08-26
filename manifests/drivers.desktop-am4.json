@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01-nvidia-app",
+    "name": "NVIDIA App",
+    "vendor": "NVIDIA",
+    "version": "11.0.7.247",
+    "url": "https://www.nvidia.com/en-us/software/nvidia-app/",
+    "urlKind": "evergreen",
+    "sha256": null,
+    "sha256CapturedOn": null,
+    "installArgs": null,
+    "notes": "GeForce/RTX driver + settings client. Vendor page always serves the current installer; no stable versioned asset URL to pin against."
+  },
+  {
+    "id": "02-armoury-crate",
+    "name": "ASUS Armoury Crate",
+    "vendor": "ASUS",
+    "version": "latest",
+    "url": "https://www.asus.com/supportonly/armoury%20crate/helpdesk_download/",
+    "urlKind": "evergreen",
+    "sha256": null,
+    "sha256CapturedOn": null,
+    "installArgs": null,
+    "notes": "RGB/fan/OC control for ASUS AM4 motherboards. ASUS ships it as a large bundled installer package that changes with every release; download the current one from the support page rather than a fixed link."
+  },
+  {
+    "id": "03-amd-ryzen-master",
+    "name": "AMD Ryzen Master",
+    "vendor": "AMD",
+    "version": "3.1.0.5185",
+    "url": "https://www.amd.com/en/products/software/ryzen-master.html",
+    "urlKind": "evergreen",
+    "sha256": null,
+    "sha256CapturedOn": null,
+    "installArgs": null,
+    "notes": "CPU monitoring, PBO and Curve Optimizer tuning for Ryzen desktop parts. AMD's download page always serves the current build."
+  },
+  {
+    "id": "04-hwinfo64",
+    "name": "HWiNFO64",
+    "vendor": "Martin Malik (REALiX)",
+    "version": "8.48",
+    "url": "https://www.hwinfo.com/download/",
+    "urlKind": "evergreen",
+    "sha256": null,
+    "sha256CapturedOn": null,
+    "installArgs": null,
+    "notes": "Sensor/monitoring tool used throughout the 08-hardware-tuning guides to read FCLK/UCLK/MCLK, voltages and temperatures."
+  },
+  {
+    "id": "05-lg-onscreen-control",
+    "name": "LG OnScreen Control",
+    "vendor": "LG Electronics",
+    "version": "9.43",
+    "url": "https://www.lg.com/us/support",
+    "urlKind": "evergreen",
+    "sha256": null,
+    "sha256CapturedOn": null,
+    "installArgs": null,
+    "notes": "Search the LG support site for your exact monitor model to find the current OnScreen Control build and its bundled ICM color profile; LG does not publish a stable direct download URL per model."
+  }
+]
