@@ -1,0 +1,37 @@
+# Binaries this repo intentionally never ships (see manifests/ instead)
+*.exe
+*.msi
+*.msix
+*.zip
+*.7z
+*.iso
+*.pdf
+*.icm
+*.pdb
+*.log
+
+# Download / cache output
+downloads/
+
+# Local secrets
+.env
+hosts.csv
+
+# Generated backups from running the scripts locally
+optimizations/_backup/*
+!optimizations/_backup/.gitkeep
+optimizations/11-terminal/_backup/*
+!optimizations/11-terminal/_backup/.gitkeep
+optimizations/08-hardware-tuning/_snapshots/state-*.md
+*.HTM
+
+# NVIDIA Profile Inspector is a third-party tool, not bundled here (see
+# optimizations/08-hardware-tuning/README.md) — download it next to this file
+optimizations/08-hardware-tuning/nvidia/nvidiaProfileInspector/
+
+# Cloud-sync folder icon marker
+desktop.ini
+
+# Misc
+.history/
+__pycache__/

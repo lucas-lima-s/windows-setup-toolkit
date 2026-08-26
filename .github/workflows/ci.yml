@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch: {}
+
+jobs:
+  required:
+    name: Required checks
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No private data
+        shell: pwsh
+        run: ./tools/Test-NoPrivateData.ps1
+
+      - name: Validate manifests
+        shell: pwsh
+        run: ./tools/Test-Manifest.ps1
+
+      - name: Docs match manifests
+        shell: pwsh
+        run: ./tools/New-ManifestReport.ps1 -Check
+
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+
+      - name: Lint every script
+        shell: pwsh
+        run: |
+          $results = Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1 -Severity Error, Warning
+          if ($results) {
+            $results | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize -Wrap | Out-String -Width 200 | Write-Host
+            throw "$($results.Count) PSScriptAnalyzer finding(s)."
+          }
+          Write-Host "PSScriptAnalyzer: 0 findings."
+
+      - name: Dry-run apply-all.ps1 (desktop)
+        shell: pwsh
+        run: ./optimizations/apply-all.ps1 -DryRun -Unattended -MachineType desktop
+
+      - name: Dry-run apply-all.ps1 (notebook)
+        shell: pwsh
+        run: ./optimizations/apply-all.ps1 -DryRun -Unattended -MachineType notebook
+
+      - name: Portuguese residue check
+        shell: pwsh
+        run: |
+          $files = git ls-files '*.md' '*.ps1' '*.bat' '*.cmd' '*.json'
+          $hits = $files | ForEach-Object { Select-String -Path $_ -Pattern '(?i)(ção|ções|não|você|instalador|otimiza|maquina|configuraç)' -ErrorAction SilentlyContinue }
+          if ($hits) {
+            $hits | Select-Object Path, LineNumber, Line | Format-Table -AutoSize | Out-String -Width 200 | Write-Host
+            throw "$($hits.Count) Portuguese-residue match(es)."
+          }
+          Write-Host "Portuguese residue check: 0 matches."
+
+  link-check:
+    name: Manifest link check (best-effort)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every manifest URL
+        shell: pwsh
+        run: ./tools/Test-ManifestLinks.ps1
