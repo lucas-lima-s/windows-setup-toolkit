@@ -1,0 +1,14 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Disable Multi-Plane Overlay (MPO)
+; Fixes microstutter/flicker on a multi-monitor setup with MIXED
+; refresh rates (e.g. a 240 Hz OLED + a 165 Hz IPS panel) combined
+; with G-SYNC. A known interaction bug between Windows DWM and the
+; NVIDIA driver.
+; Sets HKLM\...\Dwm\OverlayTestMode = 5.
+; REQUIRES restarting dwm (sign out or reboot) to take effect.
+; To revert: delete the OverlayTestMode value (or set it back).
+; ============================================================
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Dwm]
+"OverlayTestMode"=dword:00000005

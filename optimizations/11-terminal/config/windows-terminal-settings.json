@@ -1,0 +1,287 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions":
+    [
+        {
+            "command": "paste",
+            "id": "User.paste"
+        },
+        {
+            "command":
+            {
+                "action": "copy",
+                "singleLine": false
+            },
+            "id": "User.copy.644BA8F2"
+        },
+        {
+            "command":
+            {
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
+            },
+            "id": "User.splitPane.A6751878"
+        },
+        {
+            "command": "find",
+            "id": "User.find"
+        }
+    ],
+    "copyFormatting": "none",
+    "copyOnSelect": false,
+    "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "initialCols": 140,
+    "initialRows": 30,
+    "keybindings":
+    [
+        {
+            "id": "User.paste",
+            "keys": "ctrl+shift+v"
+        },
+        {
+            "command": "unbound",
+            "keys": "ctrl+v"
+        },
+        {
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
+        },
+        {
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
+        },
+        {
+            "command": "newTab",
+            "keys": "ctrl+n"
+        },
+        {
+            "command": "closeTab",
+            "keys": "ctrl+w"
+        },
+        {
+            "command": "newWindow",
+            "keys": "ctrl+shift+n"
+        },
+        {
+            "command": "closePane",
+            "keys": "ctrl+shift+w"
+        },
+        {
+            "command": "nextTab",
+            "keys": "ctrl+tab"
+        },
+        {
+            "command": "prevTab",
+            "keys": "ctrl+shift+tab"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 0 },
+            "keys": "ctrl+1"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 1 },
+            "keys": "ctrl+2"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 2 },
+            "keys": "ctrl+3"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 3 },
+            "keys": "ctrl+4"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 4 },
+            "keys": "ctrl+5"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 5 },
+            "keys": "ctrl+6"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 6 },
+            "keys": "ctrl+7"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 7 },
+            "keys": "ctrl+8"
+        },
+        {
+            "command": { "action": "switchToTab", "index": 8 },
+            "keys": "ctrl+9"
+        },
+        {
+            "command": { "action": "moveFocus", "direction": "left" },
+            "keys": "alt+left"
+        },
+        {
+            "command": { "action": "moveFocus", "direction": "right" },
+            "keys": "alt+right"
+        },
+        {
+            "command": { "action": "moveFocus", "direction": "up" },
+            "keys": "alt+up"
+        },
+        {
+            "command": { "action": "moveFocus", "direction": "down" },
+            "keys": "alt+down"
+        },
+        {
+            "command": { "action": "resizePane", "direction": "left" },
+            "keys": "alt+shift+left"
+        },
+        {
+            "command": { "action": "resizePane", "direction": "right" },
+            "keys": "alt+shift+right"
+        },
+        {
+            "command": { "action": "resizePane", "direction": "up" },
+            "keys": "alt+shift+up"
+        },
+        {
+            "command": { "action": "resizePane", "direction": "down" },
+            "keys": "alt+shift+down"
+        },
+        {
+            "command": { "action": "adjustFontSize", "delta": 1 },
+            "keys": "ctrl+="
+        },
+        {
+            "command": { "action": "adjustFontSize", "delta": -1 },
+            "keys": "ctrl+-"
+        },
+        {
+            "command": "resetFontSize",
+            "keys": "ctrl+0"
+        },
+        {
+            "command": "commandPalette",
+            "keys": "ctrl+shift+p"
+        }
+    ],
+    "newTabMenu":
+    [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles":
+    {
+        "defaults":
+        {
+            "colorScheme": "Sonokai Shusia",
+            "elevate": false,
+            "font":
+            {
+                "face": "FiraCode Nerd Font"
+            }
+        },
+        "list":
+        [
+            {
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore"
+            },
+            {
+                "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
+                "hidden": false,
+                "name": "Git Bash",
+                "source": "Git"
+            },
+            {
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "Command Prompt"
+            },
+            {
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": false,
+                "name": "Windows PowerShell"
+            }
+        ]
+    },
+    "schemes":
+    [
+        {
+            "background": "#202020",
+            "black": "#000000",
+            "blue": "#4581EB",
+            "brightBlack": "#555555",
+            "brightBlue": "#6D9DF1",
+            "brightCyan": "#60D3D1",
+            "brightGreen": "#67FF4F",
+            "brightPurple": "#FB82FF",
+            "brightRed": "#FB7172",
+            "brightWhite": "#EEEEEE",
+            "brightYellow": "#FFFF00",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#33C2C1",
+            "foreground": "#ADADAD",
+            "green": "#126E00",
+            "name": "JetBrains Darcula",
+            "purple": "#FA54FF",
+            "red": "#FA5355",
+            "selectionBackground": "#1A3272",
+            "white": "#ADADAD",
+            "yellow": "#C2C300"
+        },
+        {
+            "background": "#2D2A2E",
+            "black": "#1A181A",
+            "blue": "#1080D0",
+            "brightBlack": "#707070",
+            "brightBlue": "#22D5FF",
+            "brightCyan": "#7ACCD7",
+            "brightGreen": "#A4CD7C",
+            "brightPurple": "#AB9DF2",
+            "brightRed": "#F882A5",
+            "brightWhite": "#E3E1E4",
+            "brightYellow": "#E5D37E",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#3AA5D0",
+            "foreground": "#E3E1E4",
+            "green": "#7FCD2B",
+            "name": "Sonokai Shusia",
+            "purple": "#7C63F2",
+            "red": "#F82F66",
+            "selectionBackground": "#FFFFFF",
+            "white": "#E3E1E4",
+            "yellow": "#E5DE2D"
+        },
+        {
+            "background": "#300A24",
+            "black": "#171421",
+            "blue": "#0037DA",
+            "brightBlack": "#767676",
+            "brightBlue": "#08458F",
+            "brightCyan": "#2C9FB3",
+            "brightGreen": "#26A269",
+            "brightPurple": "#A347BA",
+            "brightRed": "#C01C28",
+            "brightWhite": "#F2F2F2",
+            "brightYellow": "#A2734C",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#3A96DD",
+            "foreground": "#FFFFFF",
+            "green": "#26A269",
+            "name": "Ubuntu-18.04-ColorScheme",
+            "purple": "#881798",
+            "red": "#C21A23",
+            "selectionBackground": "#FFFFFF",
+            "white": "#CCCCCC",
+            "yellow": "#A2734C"
+        }
+    ],
+    "themes": [],
+    "trimPaste": false,
+    "warning.largePaste": false,
+    "warning.multiLinePaste": "never"
+}

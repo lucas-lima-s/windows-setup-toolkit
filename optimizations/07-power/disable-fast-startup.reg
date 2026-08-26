@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Disable Fast Startup (Hybrid Shutdown)
+;
+; Why: Fast Startup makes shutdown hybrid - it does not fully power
+; down the kernel, saves state to hiberfil.sys, and resumes it on
+; the next boot. That causes:
+;   - Filesystem locking on multi-OS partitions (dual-boot Linux)
+;   - Drivers not reinitializing (driver updates may not take effect)
+;   - "Dirty" state carried between boots
+;
+; Turning it off costs ~1-3s of extra boot time, in exchange for a
+; clean state and working dual-boot.
+; ============================================================
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Power]
+"HiberbootEnabled"=dword:00000000

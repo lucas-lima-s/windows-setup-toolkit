@@ -1,0 +1,45 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Turns off keyboard shortcuts that trigger by accident
+; (Sticky Keys via 5x Shift, Toggle Keys via held Num Lock, etc.)
+;
+; The values used disable both the shortcut and the feature.
+; If you only want the SHORTCUT off (feature still available manually):
+;   StickyKeys Flags="506"
+;   Keyboard Response Flags="122"
+;   ToggleKeys Flags="58"
+; ============================================================
+
+; Sticky Keys (5x Shift)
+[HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys]
+"Flags"="0"
+
+; Filter Keys (hold right Shift for 8s)
+[HKEY_CURRENT_USER\Control Panel\Accessibility\Keyboard Response]
+"Flags"="0"
+
+; Toggle Keys (hold Num Lock for 5s)
+[HKEY_CURRENT_USER\Control Panel\Accessibility\ToggleKeys]
+"Flags"="0"
+
+; Mouse Keys (left Alt+Shift + Num Lock)
+[HKEY_CURRENT_USER\Control Panel\Accessibility\MouseKeys]
+"Flags"="0"
+
+; Sound Sentry (visual cues for audio)
+[HKEY_CURRENT_USER\Control Panel\Accessibility\SoundSentry]
+"Flags"="0"
+
+; Narrator shortcut Win+Ctrl+Enter off
+[HKEY_CURRENT_USER\Software\Microsoft\Narrator\NoRoam]
+"WinEnterLaunchEnabled"=dword:00000000
+
+; Print Screen does NOT open Snipping Tool (goes back to copying to the clipboard)
+[HKEY_CURRENT_USER\Control Panel\Keyboard]
+"PrintScreenKeyForSnippingEnabled"=dword:00000000
+
+; Slate Launch (touch-device auto-launch of assistive tech) off
+[HKEY_CURRENT_USER\Control Panel\Accessibility\SlateLaunch]
+"ATapp"=""
+"LaunchAT"=dword:00000000

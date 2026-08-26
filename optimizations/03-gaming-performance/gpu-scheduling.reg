@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Hardware-accelerated GPU Scheduling
+; Reduces driver overhead on the CPU (useful on RTX 20-series and newer)
+; Documented by Microsoft: https://devblogs.microsoft.com/directx/hardware-accelerated-gpu-scheduling/
+; ============================================================
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers]
+"HwSchMode"=dword:00000002

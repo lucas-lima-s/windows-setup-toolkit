@@ -1,0 +1,3 @@
+SessionName,HostName,Port,Username
+lab-server-1,192.0.2.10,22,ubuntu
+lab-server-2,192.0.2.11,2222,admin

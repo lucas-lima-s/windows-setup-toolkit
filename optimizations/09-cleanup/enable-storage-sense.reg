@@ -1,0 +1,15 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Storage Sense: recurring automatic cleanup
+; ============================================================
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\StorageSense\Parameters\StoragePolicy]
+"01"=dword:00000001
+"StoragePoliciesNotified"=dword:00000001
+"04"=dword:00000001
+"08"=dword:00000001
+"32"=dword:0000001e
+; "128"=dword:0000001e   ; <-- UNCOMMENT to auto-clean Downloads older than 30 days
+"256"=dword:00000007
+"512"=dword:00000000
+"2048"=dword:00000001

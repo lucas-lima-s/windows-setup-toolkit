@@ -1,0 +1,28 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Turns off Core Isolation / Memory Integrity (HVCI) + VBS
+; No-Valorant profile: WoW / League of Legends / single-player titles
+; do not require HVCI. Recovers the FPS cost (up to -38% on 1% lows
+; in CPU-bound games).
+; REQUIRES A REBOOT. Does not touch hypervisorlaunchtype (preserves
+; WSL2/Sandbox).
+; ============================================================
+
+; --- Group Policy layer (zeroes out what a core-isolation "on" tweak would set) ---
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard]
+"EnableVirtualizationBasedSecurity"=dword:00000000
+"RequirePlatformSecurityFeatures"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard\HypervisorEnforcedCodeIntegrity]
+"HvciPolicy"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity]
+"Enabled"=dword:00000000
+
+; --- Real control keys read at boot ---
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\DeviceGuard]
+"EnableVirtualizationBasedSecurity"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity]
+"Enabled"=dword:00000000

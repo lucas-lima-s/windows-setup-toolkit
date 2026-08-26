@@ -1,0 +1,46 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; TaskbarEndTask: right-click "End task" on the taskbar (Win11 23H2+)
+; ============================================================
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings]
+"TaskbarEndTask"=dword:00000001
+
+; ============================================================
+; Show seconds in the clock (Win11 23H2+)
+; ============================================================
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"ShowSecondsInSystemClock"=dword:00000001
+
+; ============================================================
+; Show hidden files (system files stay hidden)
+; ============================================================
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"Hidden"=dword:00000001
+"ShowSuperHidden"=dword:00000000
+
+; ============================================================
+; Verbose status messages at boot/logon (useful for debugging)
+; ============================================================
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"verbosestatus"=dword:00000001
+
+; ============================================================
+; Windows Update: do not reboot while a user is logged on
+; ============================================================
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU]
+"NoAutoRebootWithLoggedOnUsers"=dword:00000001
+
+; ============================================================
+; Auto sign-on after a Windows Update reboot = OFF (privacy/physical security)
+; ============================================================
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"DisableAutomaticRestartSignOn"=dword:00000001
+
+; ============================================================
+; Wallpaper without JPEG compression (default ~85% -> 100%)
+; The default existed to save space on slow HDDs; on a modern SSD
+; that trade-off no longer makes sense.
+; ============================================================
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"JPEGImportQuality"=dword:00000064

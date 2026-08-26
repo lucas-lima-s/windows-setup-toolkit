@@ -1,0 +1,20 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Developer Mode (app sideloading + symlinks without admin)
+; Needed to:
+;  - Install sideloaded UWP apps (outside the Store)
+;  - Create symlinks without admin privileges
+;  - Remote-debug UWP apps
+; ============================================================
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock]
+"AllowDevelopmentWithoutDevLicense"=dword:00000001
+"AllowAllTrustedApps"=dword:00000001
+
+; ============================================================
+; Long Paths Support (paths over 260 characters)
+; Modern tooling (npm, yarn, pip, any enterprise-scale Java project,
+; etc.) fails silently on long paths if this is off.
+; ============================================================
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem]
+"LongPathsEnabled"=dword:00000001

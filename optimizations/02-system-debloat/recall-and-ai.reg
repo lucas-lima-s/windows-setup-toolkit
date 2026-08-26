@@ -1,0 +1,18 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; Disable Windows Recall (Copilot+ PCs, Windows 11 24H2+)
+; On PCs without an NPU/Copilot+ label these keys are inert.
+; On PCs with an NPU, this blocks Recall's continuous screenshots.
+; ============================================================
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI]
+"DisableAIDataAnalysis"=dword:00000001
+
+[HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WindowsAI]
+"DisableAIDataAnalysis"=dword:00000001
+
+; ============================================================
+; Click to Do (Recall's companion feature — highlights on-screen content)
+; ============================================================
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI]
+"DisableClickToDo"=dword:00000001
