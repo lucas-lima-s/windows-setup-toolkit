@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
+    <!-- Every <component> below carries publicKeyToken="31bf3856ad364e35": Microsoft's fixed,
+         publicly documented public key token for every in-box Windows component manifest
+         (see any Microsoft-authored unattend.xml or sysprep answer file — it is identical in
+         all of them). It identifies the OS component being configured, not an author or a
+         credential; there is nothing to rotate. -->
     <settings pass="windowsPE">
         <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
             <SetupUILanguage>

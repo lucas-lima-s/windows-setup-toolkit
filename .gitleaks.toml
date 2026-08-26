@@ -1,0 +1,40 @@
+title = "windows-setup-toolkit gitleaks config"
+
+# This repo is a Windows registry/setup tooling collection: it is naturally full of long,
+# high-entropy-looking strings that are not secrets — registry value names, Windows component
+# and CLSID identifiers, DISM feature names, SHA-256 checksums the manifests are built around,
+# and a Microsoft-published constant in the unattend.xml. Every entry below was manually
+# reviewed (see CONTRIBUTING.md) before being allowlisted; add a comment explaining why when you
+# add a new one, don't allowlist something you haven't looked at.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known-benign, manually verified high-entropy/pattern matches"
+
+regexes = [
+  # Microsoft's fixed public key token used in every in-box Windows component manifest
+  # (optimizations/01-windows-install/autounattend.xml). Identical across every unattend.xml
+  # or sysprep answer file Microsoft ships; identifies an OS component, not a credential.
+  '''31bf3856ad364e35''',
+
+  # SHA-256 checksums recorded in manifests/*.json for "urlKind": "pinned" entries. These are
+  # public checksums of vendor-distributed installers, captured by tools/Get-SourceHashes.ps1
+  # and validated by tools/Test-Manifest.ps1 (schema requires the "sha256" key name alongside
+  # them) — the whole point of the manifest is to publish them.
+  '''"sha256":\s*"[a-f0-9]{64}"''',
+
+  # Windows Store product IDs (manifests/store-apps.json) and Dell driver-detail-page IDs
+  # (manifests/drivers.*.json) — public catalog identifiers, not secrets.
+  '''"storeId":\s*"[A-Z0-9]{10,16}"''',
+  '''"driverId":\s*"[A-Za-z0-9]{4,8}"''',
+]
+
+paths = [
+  # Registry export files: every value under HKCU/HKLM is a public Windows setting name, and
+  # the payloads are verified free of personal data (see the spec this repo was built from).
+  # No credential has ever been stored in Windows Registry Editor Version 5.00 text export
+  # format in this repo — dword/string values here are feature toggles, not secrets.
+  '''optimizations/.*\.reg$''',
+]

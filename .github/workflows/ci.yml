@@ -12,9 +12,19 @@ on:
 jobs:
   required:
     name: Required checks
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: PowerShell version
+        shell: pwsh
+        run: $PSVersionTable | Format-Table | Out-String | Write-Host
 
       - name: No private data
         shell: pwsh
@@ -68,6 +78,8 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Check every manifest URL
         shell: pwsh
         run: ./tools/Test-ManifestLinks.ps1
