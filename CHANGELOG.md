@@ -26,5 +26,3 @@ semantic versioning tags — entries are grouped by date until the first tagged 
 - `docs/safety.md`, `docs/update-routine.md`: per-folder blast-radius reference and the
   quarterly manifest/driver refresh routine.
 - `SETUP.md`, `CONTRIBUTING.md` (this repo's own contributor docs).
-
-[Unreleased]: https://github.com/lucas-lima-s/windows-setup-toolkit/commits/main
