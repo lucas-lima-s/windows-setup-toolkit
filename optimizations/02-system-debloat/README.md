@@ -7,7 +7,7 @@ never open them.
 
 | File | What it does | Effectiveness |
 |---|---|---|
-| `telemetry-services.reg` | Disables the DiagTrack, dmwappushservice, diagsvc, and WIA (`stisvc`) services + `AllowTelemetry=0` via GPO + activity history off + Event Transcript off | HIGH |
+| `telemetry-services.reg` | Disables the DiagTrack, dmwappushservice, diagsvc, and WIA (`stisvc`) services + `AllowTelemetry=0` via GPO + Event Transcript off; activity history stays on because cross-device clipboard sync needs it | HIGH |
 | `disable-telemetry-tasks.bat` | Disables ~10 CEIP / Application Experience / Feedback Siuf scheduled tasks | HIGH |
 | `content-delivery.reg` | Turns off the advertising ID, suggested Start menu apps, lock screen ads, feedback prompts, tailored experiences, inking/typing personalization, and app-launch tracking | MEDIUM |
 | `copilot-widgets.reg` | Copilot off, News & Interests off, Widgets off, Bing search in Start off, Task View button off, Chat icon off | MEDIUM |
